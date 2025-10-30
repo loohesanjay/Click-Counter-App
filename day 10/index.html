@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS Click Counter</title>
+</head>
+<body>
+    <h1>Click Counter App</h1>
+
+    <p>Current Count: <strong id="counterDisplay" style="font-size: 2em; color: green;">0</strong></p>
+
+    <button id="clickButton" style="padding: 10px 20px; font-size: 1.2em; cursor: pointer;">
+        Click Me!
+    </button>
+    
+    <button id="resetButton" style="padding: 10px 20px; font-size: 1.2em; cursor: pointer; margin-left: 10px;">
+        Reset Count
+    </button>
+
+    <script>
+        // Use a DOMContentLoaded listener to ensure all elements are loaded before running the script
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- 1. State Variable ---
+            let count = 0;
+
+            // --- 2. DOM References ---
+            const counterDisplay = document.getElementById('counterDisplay');
+            const clickButton = document.getElementById('clickButton');
+            const resetButton = document.getElementById('resetButton');
+
+            // Function to update the display element
+            const updateDisplay = () => {
+                counterDisplay.textContent = count;
+            };
+
+            // --- 3. Click Handler (Requirement: Increase counter) ---
+            clickButton.addEventListener('click', () => {
+                // Increment the counter variable
+                count++;
+                // Update the visible count
+                updateDisplay();
+            });
+
+            // --- 4. Reset Handler (Requirement: Clear the count) ---
+            resetButton.addEventListener('click', () => {
+                // Reset the counter variable
+                count = 0;
+                // Update the visible count to 0
+                updateDisplay();
+            });
+        });
+    </script>
+</body>
+</html>
